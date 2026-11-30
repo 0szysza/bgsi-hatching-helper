@@ -66,5 +66,13 @@
     "luck": 2.5,
     "shinyChance": 1.5,
     "mythicChance": 1.5
+  },
+  {
+    "id": "aurora-elixir-iv",
+    "name": "Aurora Elixir IV",
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
+    "luck": 2,
+    "shinyChance": 0.5,
+    "mythicChance": 0.5
   }
 ]
