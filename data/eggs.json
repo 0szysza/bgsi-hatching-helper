@@ -1409,6 +1409,49 @@
     ]
   },
   {
+    "id": "santa-egg",
+    "name": "Santa Egg",
+    "type": "special",
+    "event": "christmas",
+    "luckCaps": {
+      "luck": 20000,
+      "secretLuck": 3
+    },
+    "pets": [
+      {
+        "id": "santa-hat-doggy",
+        "name": "Santa Hat Doggy",
+        "rarity": "common",
+        "baseChance": 0.66
+      },
+      {
+        "id": "santa-hat-kitty",
+        "name": "Santa Hat Kitty",
+        "rarity": "rare",
+        "baseChance": 0.3
+      },
+      {
+        "id": "santa-hat-bunny",
+        "name": "Santa Hat Bunny",
+        "rarity": "rare",
+        "baseChance": 0.04
+      },
+      {
+        "id": "santa-marshmallow",
+        "name": "Santa Marshmallow",
+        "rarity": "secret",
+        "baseChance": 2e-8
+      },
+      {
+        "id": "santa-skull",
+        "name": "Santa Skull",
+        "rarity": "secret",
+        "celestial": true,
+        "baseChance": 4e-11
+      }
+    ]
+  },
+  {
     "id": "starlight-egg",
     "name": "Starlight Egg",
     "type": "special",
@@ -1419,7 +1462,7 @@
         "id": "starlight-doggy",
         "name": "Starlight Doggy",
         "rarity": "common",
-        "baseChance": 0.66
+        "baseChance": 0.65999
       },
       {
         "id": "starlight-kitty",
@@ -1457,6 +1500,78 @@
         "rarity": "secret",
         "celestial": true,
         "baseChance": 2e-11
+      }
+    ]
+  },
+  {
+    "id": "hollygala-egg",
+    "name": "Hollygala Egg",
+    "type": "special",
+    "event": "christmas",
+    "hatchLuck": true,
+    "pets": [
+      {
+        "id": "hollygala-wolf",
+        "name": "Hollygala Wolf",
+        "rarity": "common",
+        "baseChance": 0.65998
+      },
+      {
+        "id": "hollygala-deer",
+        "name": "Hollygala Deer",
+        "rarity": "rare",
+        "baseChance": 0.3
+      },
+      {
+        "id": "hollygala-demon",
+        "name": "Hollygala Demon",
+        "rarity": "epic",
+        "baseChance": 0.04
+      },
+      {
+        "id": "welcoming-wreath",
+        "name": "Welcoming Wreath",
+        "rarity": "legendary",
+        "baseChance": 1.5e-5
+      },
+      {
+        "id": "cozy-mellow",
+        "name": "Cozy Mellow",
+        "rarity": "legendary",
+        "baseChance": 4e-7
+      },
+      {
+        "id": "hot-cocoa",
+        "name": "Hot Cocoa",
+        "rarity": "secret",
+        "baseChance": 4e-10
+      },
+      {
+        "id": "cozy-ornament",
+        "name": "Cozy Ornament",
+        "rarity": "secret",
+        "celestial": true,
+        "baseChance": 4e-11
+      },
+      {
+        "id": "festive-bell",
+        "name": "Festive Bell",
+        "rarity": "secret",
+        "celestial": true,
+        "baseChance": 2e-11
+      },
+      {
+        "id": "the-nutcracker",
+        "name": "The Nutcracker",
+        "rarity": "infinity",
+        "baseChance": 8e-13
+      },
+      {
+        "id": "void-monster",
+        "name": "VOID MONSTER",
+        "rarity": "secret",
+        "void": true,
+        "baseChance": 2.5e-13
       }
     ]
   }
