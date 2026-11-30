@@ -1407,5 +1407,57 @@
         "baseChance": 1e-12
       }
     ]
+  },
+  {
+    "id": "starlight-egg",
+    "name": "Starlight Egg",
+    "type": "special",
+    "event": "christmas",
+    "hatchLuck": true,
+    "pets": [
+      {
+        "id": "starlight-doggy",
+        "name": "Starlight Doggy",
+        "rarity": "common",
+        "baseChance": 0.66
+      },
+      {
+        "id": "starlight-kitty",
+        "name": "Starlight Kitty",
+        "rarity": "rare",
+        "baseChance": 0.3
+      },
+      {
+        "id": "starlight-bunny",
+        "name": "Starlight Bunny",
+        "rarity": "rare",
+        "baseChance": 0.04
+      },
+      {
+        "id": "octostar",
+        "name": "Octostar",
+        "rarity": "legendary",
+        "baseChance": 1e-5
+      },
+      {
+        "id": "shinelight",
+        "name": "Shinelight",
+        "rarity": "legendary",
+        "baseChance": 8e-7
+      },
+      {
+        "id": "lumina",
+        "name": "Lumina",
+        "rarity": "secret",
+        "baseChance": 1e-9
+      },
+      {
+        "id": "the-northern-star",
+        "name": "The Northern Star",
+        "rarity": "secret",
+        "celestial": true,
+        "baseChance": 2e-11
+      }
+    ]
   }
 ]
