@@ -174,7 +174,7 @@ export function calculateStats(sources, toggles, numbers, egg) {
     stats.luck = stats.luck * 1.25;
   }
 
-  return stats;
+  return applyEggLuckCaps(stats, egg);
 }
 
 export function calculateDebugStats(sources, toggles, numbers, egg) {
@@ -348,7 +348,7 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   return stats;
 }
 
-export function calculateManualStats(manualStats, sources, numbers) {
+export function calculateManualStats(manualStats, sources, numbers, egg) {
   const totals = {
     luck: 0,
     trueLuck: 0,
@@ -406,7 +406,25 @@ export function calculateManualStats(manualStats, sources, numbers) {
     applySource(totals, { ...{ trueLuck: numbers.trueLuckMultiplier } });
   }
 
-  return calculateStatsFromTotals(totals, sources);
+  return applyEggLuckCaps(calculateStatsFromTotals(totals, sources), egg);
+}
+
+function applyEggLuckCaps(stats, egg) {
+  const luckCap = egg?.luckCaps?.luck;
+  const secretLuckCap = egg?.luckCaps?.secretLuck;
+
+  stats.luckCapped = Number.isFinite(luckCap) && stats.luck > luckCap;
+  stats.secretLuckCapped =
+    Number.isFinite(secretLuckCap) && stats.secretLuck > secretLuckCap;
+
+  if (stats.luckCapped) {
+    stats.luck = luckCap + 1;
+  }
+  if (stats.secretLuckCapped) {
+    stats.secretLuck = secretLuckCap;
+  }
+
+  return stats;
 }
 
 function calculateStatsFromTotals(totals, sources, options = {}) {

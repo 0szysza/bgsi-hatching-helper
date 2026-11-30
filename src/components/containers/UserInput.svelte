@@ -379,6 +379,7 @@
           manualStats,
           [selectedRift],
           numericValuesModified,
+          selectedEgg,
         );
         debugStats = null;
       } else if (calculationMode === "calculated") {

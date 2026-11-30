@@ -1277,7 +1277,7 @@
     "type": "special",
     "event": "christmas",
     "luckCaps": {
-      "luck": 20000,
+      "luck": 200,
       "secretLuck": 3
     },
     "pets": [
