@@ -119,6 +119,11 @@ const schemas = {
   egg: {
     extends: ["id", "img"],
     imageDir: { type: "string", default: "eggs" },
+    luckCaps: {
+      type: "object",
+      schema: "eggLuckCaps",
+      condition: (item) => item.luckCaps,
+    },
     type: { type: "string", default: "special" },
     world: {
       type: "string",
@@ -154,6 +159,10 @@ const schemas = {
       schema: "rarity",
       map: true,
     },
+  },
+  eggLuckCaps: {
+    luck: { type: "number" },
+    secretLuck: { type: "number" },
   },
   environmentBuff: {
     extends: ["stats", "id", "img"],

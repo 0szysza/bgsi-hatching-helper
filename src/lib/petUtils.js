@@ -127,7 +127,7 @@ export function getPetsToDisplay(eggId, worldId, stats) {
 
   let pets = isInfinity
     ? normalizeInfinityEgg(selectedRarities, worldEggs, stats, worldId)
-    : normalizeEgg(egg.pets, stats);
+    : normalizeEgg(egg.pets, stats, false, egg.luckCaps);
 
   return addVariantChances(sortByRarity(pets), stats);
 }
@@ -596,7 +596,12 @@ export function getEggsWithInjectedPets(trueLuckEgg) {
   return processData(eggsCopy, "egg");
 }
 
-function normalizeEgg(items, stats = {}, isInfinityEgg = false) {
+function normalizeEgg(
+  items,
+  stats = {},
+  isInfinityEgg = false,
+  luckCaps = null,
+) {
   if (!items?.length) {
     return [];
   }
@@ -678,9 +683,12 @@ function normalizeEgg(items, stats = {}, isInfinityEgg = false) {
     );
   };
 
-  const luck = D(stats.luck ?? 1);
+  const luck = min(D(stats.luck ?? 1), D(luckCaps?.luck ?? Infinity));
 
-  const secretLuck = D(stats.secretLuck ?? 1);
+  const secretLuck = min(
+    D(stats.secretLuck ?? 1),
+    D(luckCaps?.secretLuck ?? Infinity),
+  );
   const infinityLuck = D(stats.infinityLuck ?? 1);
   const voidLuck = D(stats.voidLuck ?? 1);
   const celestialLuck = D(stats.celestialLuck ?? 1);
