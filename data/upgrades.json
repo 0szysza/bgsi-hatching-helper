@@ -109,9 +109,10 @@
     "levels": {
       "1": { "luck": 0.05 },
       "2": { "luck": 0.1 },
-      "3": { "luck": 0.2 },
-      "4": { "luck": 0.25 },
-      "5": { "luck": 0.3 }
+      "3": { "luck": 0.15 },
+      "4": { "luck": 0.2 },
+      "5": { "luck": 0.25 },
+      "6": { "luck": 0.3 }
     }
   },
   {
@@ -122,9 +123,10 @@
     "levels": {
       "1": { "secretLuck": 0.05 },
       "2": { "secretLuck": 0.1 },
-      "3": { "secretLuck": 0.2 },
-      "4": { "secretLuck": 0.25 },
-      "5": { "secretLuck": 0.3 }
+      "3": { "secretLuck": 0.15 },
+      "4": { "secretLuck": 0.2 },
+      "5": { "secretLuck": 0.25 },
+      "6": { "secretLuck": 0.3 }
     }
   },
   {
