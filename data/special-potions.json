@@ -25,7 +25,7 @@
   {
     "id": "star-elixir",
     "name": "Star Elixir",
-    "eggs": ["thanksgiving-egg", "admin-diy-egg"],
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
     "luck": 1,
     "shinyChance": 1,
     "mythicChance": 1
@@ -41,7 +41,7 @@
   {
     "id": "ultra-infinity-elixir",
     "name": "Ultra Infinity Elixir",
-    "eggs": ["hollygala-egg"],
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
     "infinityLuckMultiplier": 1.5
   },
   {
