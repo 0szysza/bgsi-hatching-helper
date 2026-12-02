@@ -1101,8 +1101,8 @@
         "baseChance": 1
       },
       {
-        "id": "gigantic-spitty",
-        "name": "Gigantic Spitty",
+        "id": "jolly-gigantic-spitty",
+        "name": "Jolly Gigantic Spitty",
         "rarity": "infinity",
         "baseChance": 2.5e-11
       }
