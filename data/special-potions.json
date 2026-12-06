@@ -79,9 +79,9 @@
     "id": "aurora-infinity-elixir",
     "name": "Aurora Infinity Elixir",
     "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
-    "luck": 3,
-    "shinyChance": 0.75,
-    "mythicChance": 0.75
+    "potionMultiplierTarget": "aurora-elixir-iv",
+    "potionLuckMultiplier": 1.5,
+    "potionShinyChanceMultiplier": 1.5,
+    "potionMythicChanceMultiplier": 1.5
   }
 ]
-

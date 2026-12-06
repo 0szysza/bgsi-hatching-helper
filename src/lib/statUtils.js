@@ -888,15 +888,24 @@ function clamp(value, min, max) {
 }
 
 function collectEventBonusMultipliers(sources) {
-  const result = {};
+  const result = { events: new Map(), targets: new Map() };
 
   for (const source of sources || []) {
+    if (source.potionMultiplierTarget) {
+      const target = source.potionMultiplierTarget;
+      if (!result.targets.has(target)) {
+        result.targets.set(target, []);
+      }
+      result.targets.get(target).push(source);
+      continue;
+    }
+
     const isProvider =
       source.potionLuckMultiplier !== 0 ||
       source.potionHatchSpeedMultiplier !== 0 ||
       source.potionShinyChanceMultiplier !== 1 ||
       source.potionMythicChanceMultiplier !== 1 ||
-      source.potionXLChanceMultiplier !== 1 ||
+      source.potionXlChanceMultiplier !== 1 ||
       source.potionSecretLuckMultiplier !== 1 ||
       source.potionInfinityLuckMultiplier !== 1 ||
       source.potionVoidLuckMultiplier !== 1;
@@ -906,18 +915,18 @@ function collectEventBonusMultipliers(sources) {
     }
 
     const ev = source.event;
-    if (!result[ev]) {
-      result[ev] = [];
+    if (!result.events.has(ev)) {
+      result.events.set(ev, []);
     }
 
-    result[ev].push(source);
+    result.events.get(ev).push(source);
   }
 
   return result;
 }
 
 function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
-  if (!source || !source.event) {
+  if (!source) {
     return source;
   }
 
@@ -931,12 +940,13 @@ function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
     source.potionInfinityLuckMultiplier !== 1 ||
     source.potionVoidLuckMultiplier !== 1;
 
-  if (isProvider) {
-    return source;
-  }
-
-  const providers = eventBonusMultipliers?.[source.event];
-  if (!providers || providers.length === 0) {
+  const providers = [
+    ...(eventBonusMultipliers.targets.get(source.id) || []),
+    ...(!isProvider && source.event
+      ? eventBonusMultipliers.events.get(source.event) || []
+      : []),
+  ];
+  if (providers.length === 0) {
     return source;
   }
 
@@ -967,9 +977,9 @@ function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
     }
     if (
       typeof adjusted.xlChance === "number" &&
-      typeof p.potionXLChanceMultiplier === "number"
+      typeof p.potionXlChanceMultiplier === "number"
     ) {
-      adjusted.xlChance *= p.potionXLChanceMultiplier;
+      adjusted.xlChance *= p.potionXlChanceMultiplier;
       changed = true;
     }
     if (
