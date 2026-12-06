@@ -100,5 +100,51 @@
         "infinityLuck": 0.4
       }
     }
+  },
+    {
+    "id": "christmas-luck",
+    "name": "Christmas Luck",
+    "img": "assets/images/icons/luck",
+    "event": "christmas",
+    "levels": {
+      "1": { "luck": 0.05 },
+      "2": { "luck": 0.1 },
+      "3": { "luck": 0.15 },
+      "4": { "luck": 0.2 },
+      "5": { "luck": 0.25 },
+      "6": { "luck": 0.3 },
+      "7": { "luck": 0.35 },
+      "8": { "luck": 0.4 }
+    }
+  },
+  {
+    "id": "christmas-secret-luck",
+    "name": "Secret Luck",
+    "img": "assets/images/icons/secret-pet-luck",
+    "event": "christmas",
+    "levels": {
+      "1": { "secretLuck": 0.05 },
+      "2": { "secretLuck": 0.1 },
+      "3": { "secretLuck": 0.15 },
+      "4": { "secretLuck": 0.2 },
+      "5": { "secretLuck": 0.25 },
+      "6": { "secretLuck": 0.3 },
+      "7": { "secretLuck": 0.35 }
+    }
+  },
+  {
+    "id": "christmas-infinity-luck",
+    "name": "Infinity Luck",
+    "img": "assets/images/icons/infinity-luck",
+    "event": "christmas",
+    "levels": {
+      "1": { "infinityLuck": 0.025 },
+      "2": { "infinityLuck": 0.05 },
+      "3": { "infinityLuck": 0.1 },
+      "4": { "infinityLuck": 0.15 },
+      "5": { "infinityLuck": 0.2 },
+      "6": { "infinityLuck": 0.25 },
+      "7": { "infinityLuck": 0.3 }
+    }
   }
 ]

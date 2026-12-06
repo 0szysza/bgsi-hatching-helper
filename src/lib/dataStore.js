@@ -61,6 +61,7 @@ const schemas = {
     xlChanceMultiplier: { type: "number", default: 0 },
     superLegendaryChanceMultiplier: { type: "number", default: 1 },
     hatchSpeedMultiplier: { type: "number", default: 0 },
+    potionMultiplierTarget: { type: "string", default: "" },
     potionLuckMultiplier: { type: "number", default: 1 },
     potionSecretLuckMultiplier: { type: "number", default: 1 },
     potionInfinityLuckMultiplier: { type: "number", default: 1 },
@@ -119,6 +120,11 @@ const schemas = {
   egg: {
     extends: ["id", "img"],
     imageDir: { type: "string", default: "eggs" },
+    luckCaps: {
+      type: "object",
+      schema: "eggLuckCaps",
+      condition: (item) => item.luckCaps,
+    },
     type: { type: "string", default: "special" },
     world: {
       type: "string",
@@ -154,6 +160,10 @@ const schemas = {
       schema: "rarity",
       map: true,
     },
+  },
+  eggLuckCaps: {
+    luck: { type: "number" },
+    secretLuck: { type: "number" },
   },
   environmentBuff: {
     extends: ["stats", "id", "img"],

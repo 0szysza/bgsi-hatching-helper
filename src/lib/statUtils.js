@@ -15,13 +15,13 @@ import {
 } from "./mathDecimal.js";
 
 const DEFAULT_XL_CHANCE_BY_RARITY = Object.freeze({
-  infinity: (0.4 / 100) * 1.5,
-  secret: (0.4 / 100) * 1.5,
-  legendary: (0.05 / 100) * 1.5,
-  epic: (0.004 / 100) * 1.5,
-  rare: (0.0013333333333333333 / 100) * 1.5,
-  unique: (0.00028571428571428574 / 100) * 1.5,
-  common: (0.0002 / 100) * 1.5,
+  infinity: 0.4 / 100,
+  secret: 0.4 / 100,
+  legendary: 0.05 / 100,
+  epic: 0.004 / 100,
+  rare: 0.0013333333333333333 / 100,
+  unique: 0.00028571428571428574 / 100,
+  common: 0.0002 / 100,
 });
 
 export function calculateStats(sources, toggles, numbers, egg) {
@@ -71,7 +71,7 @@ export function calculateStats(sources, toggles, numbers, egg) {
     baseVoidLuck: 0,
     baseShinyChance: 0.025,
     baseMythicChance: 0.01,
-    baseSuperLegendaryChance: 1 / 2000,
+    baseSuperLegendaryChance: 1 / 1000,
     baseHatchSpeed: 0,
     _applyAdjustedShiny: hasGoldenEggMastery(sources),
   };
@@ -174,7 +174,7 @@ export function calculateStats(sources, toggles, numbers, egg) {
     stats.luck = stats.luck * 1.25;
   }
 
-  return stats;
+  return applyEggLuckCaps(stats, egg);
 }
 
 export function calculateDebugStats(sources, toggles, numbers, egg) {
@@ -244,7 +244,7 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
     baseVoidLuck: 0,
     baseShinyChance: 0.025,
     baseMythicChance: 0.01,
-    baseSuperLegendaryChance: 1 / 2000,
+    baseSuperLegendaryChance: 1 / 1000,
     baseHatchSpeed: 0,
     _applyAdjustedShiny: false,
   };
@@ -348,7 +348,7 @@ export function calculateDebugStats(sources, toggles, numbers, egg) {
   return stats;
 }
 
-export function calculateManualStats(manualStats, sources, numbers) {
+export function calculateManualStats(manualStats, sources, numbers, egg) {
   const totals = {
     luck: 0,
     trueLuck: 0,
@@ -380,7 +380,7 @@ export function calculateManualStats(manualStats, sources, numbers) {
     baseVoidLuck: manualStats.voidLuck || 1,
     baseShinyChance: 1 / manualStats.shinyChance,
     baseMythicChance: 1 / manualStats.mythicChance,
-    baseSuperLegendaryChance: 1 / 2000,
+    baseSuperLegendaryChance: 1 / 1000,
     baseHatchSpeed: manualStats.hatchSpeed / 100,
   };
 
@@ -406,7 +406,25 @@ export function calculateManualStats(manualStats, sources, numbers) {
     applySource(totals, { ...{ trueLuck: numbers.trueLuckMultiplier } });
   }
 
-  return calculateStatsFromTotals(totals, sources);
+  return applyEggLuckCaps(calculateStatsFromTotals(totals, sources), egg);
+}
+
+function applyEggLuckCaps(stats, egg) {
+  const luckCap = egg?.luckCaps?.luck;
+  const secretLuckCap = egg?.luckCaps?.secretLuck;
+
+  stats.luckCapped = Number.isFinite(luckCap) && stats.luck > luckCap;
+  stats.secretLuckCapped =
+    Number.isFinite(secretLuckCap) && stats.secretLuck > secretLuckCap;
+
+  if (stats.luckCapped) {
+    stats.luck = luckCap + 1;
+  }
+  if (stats.secretLuckCapped) {
+    stats.secretLuck = secretLuckCap;
+  }
+
+  return stats;
 }
 
 function calculateStatsFromTotals(totals, sources, options = {}) {
@@ -749,12 +767,12 @@ function calculateDreamerBlessing(level) {
 }
 
 function calculateSeasonPerks(stars) {
-  const starsClamped = Math.floor(clamp(stars, 0, 1750));
+  const starsClamped = Math.floor(clamp(stars, 0, 2500));
 
   return {
-    luck: (500 * (starsClamped / 1750)) / 100,
-    hatchSpeed: (25 * (starsClamped / 1750)) / 100,
-    celestialLuck: (150 * (starsClamped / 1750)) / 100,
+    luck: (750 * (starsClamped / 2500)) / 100,
+    hatchSpeed: (25 * (starsClamped / 2500)) / 100,
+    celestialLuck: (200 * (starsClamped / 2500)) / 100,
   };
 }
 
@@ -870,15 +888,24 @@ function clamp(value, min, max) {
 }
 
 function collectEventBonusMultipliers(sources) {
-  const result = {};
+  const result = { events: new Map(), targets: new Map() };
 
   for (const source of sources || []) {
+    if (source.potionMultiplierTarget) {
+      const target = source.potionMultiplierTarget;
+      if (!result.targets.has(target)) {
+        result.targets.set(target, []);
+      }
+      result.targets.get(target).push(source);
+      continue;
+    }
+
     const isProvider =
       source.potionLuckMultiplier !== 0 ||
       source.potionHatchSpeedMultiplier !== 0 ||
       source.potionShinyChanceMultiplier !== 1 ||
       source.potionMythicChanceMultiplier !== 1 ||
-      source.potionXLChanceMultiplier !== 1 ||
+      source.potionXlChanceMultiplier !== 1 ||
       source.potionSecretLuckMultiplier !== 1 ||
       source.potionInfinityLuckMultiplier !== 1 ||
       source.potionVoidLuckMultiplier !== 1;
@@ -888,18 +915,18 @@ function collectEventBonusMultipliers(sources) {
     }
 
     const ev = source.event;
-    if (!result[ev]) {
-      result[ev] = [];
+    if (!result.events.has(ev)) {
+      result.events.set(ev, []);
     }
 
-    result[ev].push(source);
+    result.events.get(ev).push(source);
   }
 
   return result;
 }
 
 function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
-  if (!source || !source.event) {
+  if (!source) {
     return source;
   }
 
@@ -913,12 +940,13 @@ function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
     source.potionInfinityLuckMultiplier !== 1 ||
     source.potionVoidLuckMultiplier !== 1;
 
-  if (isProvider) {
-    return source;
-  }
-
-  const providers = eventBonusMultipliers?.[source.event];
-  if (!providers || providers.length === 0) {
+  const providers = [
+    ...(eventBonusMultipliers.targets.get(source.id) || []),
+    ...(!isProvider && source.event
+      ? eventBonusMultipliers.events.get(source.event) || []
+      : []),
+  ];
+  if (providers.length === 0) {
     return source;
   }
 
@@ -949,9 +977,9 @@ function applyEventBonusMultipliersToSource(source, eventBonusMultipliers) {
     }
     if (
       typeof adjusted.xlChance === "number" &&
-      typeof p.potionXLChanceMultiplier === "number"
+      typeof p.potionXlChanceMultiplier === "number"
     ) {
-      adjusted.xlChance *= p.potionXLChanceMultiplier;
+      adjusted.xlChance *= p.potionXlChanceMultiplier;
       changed = true;
     }
     if (

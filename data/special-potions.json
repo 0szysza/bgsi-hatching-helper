@@ -25,15 +25,23 @@
   {
     "id": "star-elixir",
     "name": "Star Elixir",
-    "eggs": ["luminant-egg", "creaking-egg", "super-halloween-egg"],
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
     "luck": 1,
     "shinyChance": 1,
     "mythicChance": 1
   },
   {
+    "id": "fall-elixir-iv",
+    "name": "Fall Elixir IV",
+    "eggs": ["thanksgiving-egg"],
+    "luck": 2,
+    "shinyChance": 0.5,
+    "mythicChance": 0.5
+  },
+  {
     "id": "ultra-infinity-elixir",
     "name": "Ultra Infinity Elixir",
-    "event": "halloween",
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
     "infinityLuckMultiplier": 1.5
   },
   {
@@ -60,17 +68,18 @@
     "mythicChance": 1.5
   },
   {
-    "id": "sinister-elixir-iv",
-    "name": "Sinister Elixir IV",
-    "event": "halloween",
-    "luck": 2.5,
-    "shinyChance": 1.5,
-    "mythicChance": 1.5
+    "id": "aurora-elixir-iv",
+    "name": "Aurora Elixir IV",
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
+    "luck": 2,
+    "shinyChance": 0.5,
+    "mythicChance": 0.5
   },
   {
-    "id": "sinister-infinity-elixir",
-    "name": "Sinister Infinity Elixir",
-    "event": "halloween",
+    "id": "aurora-infinity-elixir",
+    "name": "Aurora Infinity Elixir",
+    "eggs": ["santa-egg", "starlight-egg", "hollygala-egg"],
+    "potionMultiplierTarget": "aurora-elixir-iv",
     "potionLuckMultiplier": 1.5,
     "potionShinyChanceMultiplier": 1.5,
     "potionMythicChanceMultiplier": 1.5

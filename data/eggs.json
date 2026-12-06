@@ -1101,8 +1101,8 @@
         "baseChance": 1
       },
       {
-        "id": "gigantic-spitty",
-        "name": "Gigantic Spitty",
+        "id": "jolly-gigantic-spitty",
+        "name": "Jolly Gigantic Spitty",
         "rarity": "infinity",
         "baseChance": 2.5e-11
       }
@@ -1266,356 +1266,211 @@
       {
         "id": "corrupted-angel-of-death",
         "name": "Corrupted Angel of Death",
-        "rarity": "secret",
+        "rarity": "celestial",
         "baseChance": 5e-10
       }
     ]
   },
   {
-    "id": "skelly-egg",
-    "name": "Skelly Egg",
+    "id": "santa-egg",
+    "name": "Santa Egg",
     "type": "special",
-    "event": "halloween",
+    "event": "christmas",
+    "luckCaps": {
+      "luck": 200,
+      "secretLuck": 3
+    },
     "pets": [
       {
-        "id": "skelly-doggy",
-        "name": "Skelly Doggy",
+        "id": "santa-hat-doggy",
+        "name": "Santa Hat Doggy",
         "rarity": "common",
-        "baseChance": 0.65
+        "baseChance": 0.66
       },
       {
-        "id": "skelly-kitty",
-        "name": "Skelly Kitty",
+        "id": "santa-hat-kitty",
+        "name": "Santa Hat Kitty",
         "rarity": "rare",
         "baseChance": 0.3
       },
       {
-        "id": "skelly-bunny",
-        "name": "Skelly Bunny",
+        "id": "santa-hat-bunny",
+        "name": "Santa Hat Bunny",
         "rarity": "rare",
         "baseChance": 0.04
       },
       {
-        "id": "durrkin",
-        "name": "Durrkin",
+        "id": "santa-marshmallow",
+        "name": "Santa Marshmallow",
         "rarity": "secret",
         "baseChance": 2e-8
       },
       {
-        "id": "void-sinister-lord",
-        "name": "VOID SINISTER LORD",
-        "rarity": "secret",
-        "void": true,
-        "baseChance": 4e-13
-      }
-    ]
-  },
-  {
-    "id": "vampire-egg",
-    "name": "Vampire Egg",
-    "type": "special",
-    "event": "halloween",
-    "pets": [
-      {
-        "id": "vampire-mouse",
-        "name": "Vampire Mouse",
-        "rarity": "common",
-        "baseChance": 0.65
-      },
-      {
-        "id": "vampire-wolf",
-        "name": "Vampire Wolf",
-        "rarity": "rare",
-        "baseChance": 0.3
-      },
-      {
-        "id": "vampire-panda",
-        "name": "Vampire Panda",
-        "rarity": "epic",
-        "baseChance": 0.04
-      },
-      {
-        "id": "vampire-shock",
-        "name": "Vampire Shock",
-        "rarity": "legendary",
-        "baseChance": 1e-5
-      },
-      {
-        "id": "vampires-goblet",
-        "name": "Vampire's Goblet",
-        "rarity": "secret",
-        "baseChance": 5e-10
-      },
-      {
-        "id": "vampires-pendant",
-        "name": "Vampire's Pendant",
+        "id": "santa-skull",
+        "name": "Santa Skull",
         "rarity": "secret",
         "celestial": true,
         "baseChance": 4e-11
       },
       {
-        "id": "mango-bird",
-        "name": "Mango Bird",
+        "id": "santa-ghost-spirit",
+        "name": "Santa Ghost Spirit",
         "rarity": "infinity",
-        "baseChance": 2.5e-12
+        "baseChance": 4e-11
       },
       {
-        "id": "void-sinister-lord",
-        "name": "VOID SINISTER LORD",
+        "id": "void-morning-star",
+        "name": "VOID MORNING STAR",
         "rarity": "secret",
         "void": true,
-        "baseChance": 4e-13
+        "baseChance": 2.5e-13
       }
     ]
   },
   {
-    "id": "creaking-egg",
-    "name": "Creaking Egg",
+    "id": "starlight-egg",
+    "name": "Starlight Egg",
     "type": "special",
-    "event": "halloween",
-    "trueLuck": true,
+    "event": "christmas",
+    "hatchLuck": true,
     "pets": [
       {
-        "id": "moon-kitty",
-        "name": "Moon Kitty",
+        "id": "starlight-doggy",
+        "name": "Starlight Doggy",
         "rarity": "common",
-        "baseChance": 0.65
+        "baseChance": 0.65999
       },
       {
-        "id": "moon-bunny",
-        "name": "Moon Bunny",
+        "id": "starlight-kitty",
+        "name": "Starlight Kitty",
         "rarity": "rare",
         "baseChance": 0.3
       },
       {
-        "id": "ghost-skull",
-        "name": "Ghost Skull",
+        "id": "starlight-bunny",
+        "name": "Starlight Bunny",
+        "rarity": "rare",
+        "baseChance": 0.04
+      },
+      {
+        "id": "octostar",
+        "name": "Octostar",
+        "rarity": "legendary",
+        "baseChance": 1e-5
+      },
+      {
+        "id": "shinelight",
+        "name": "Shinelight",
+        "rarity": "legendary",
+        "baseChance": 8e-7
+      },
+      {
+        "id": "lumina",
+        "name": "Lumina",
+        "rarity": "secret",
+        "baseChance": 1e-9
+      },
+      {
+        "id": "the-northern-star",
+        "name": "The Northern Star",
+        "rarity": "secret",
+        "celestial": true,
+        "baseChance": 2e-11
+      },
+      {
+        "id": "icystar",
+        "name": "Icystar",
+        "rarity": "infinity",
+        "baseChance": 1.25e-12
+      },
+      {
+        "id": "void-morning-star",
+        "name": "VOID MORNING STAR",
+        "rarity": "secret",
+        "void": true,
+        "baseChance": 2.5e-13
+      }
+    ]
+  },
+  {
+    "id": "hollygala-egg",
+    "name": "Hollygala Egg",
+    "type": "special",
+    "event": "christmas",
+    "hatchLuck": true,
+    "pets": [
+      {
+        "id": "hollygala-wolf",
+        "name": "Hollygala Wolf",
+        "rarity": "common",
+        "baseChance": 0.65998
+      },
+      {
+        "id": "hollygala-deer",
+        "name": "Hollygala Deer",
+        "rarity": "rare",
+        "baseChance": 0.3
+      },
+      {
+        "id": "hollygala-demon",
+        "name": "Hollygala Demon",
         "rarity": "epic",
         "baseChance": 0.04
       },
       {
-        "id": "shadow-phoenix",
-        "name": "Shadow Phoenix",
+        "id": "welcoming-wreath",
+        "name": "Welcoming Wreath",
         "rarity": "legendary",
         "baseChance": 1.5e-5
       },
       {
-        "id": "shadow-squire",
-        "name": "Shadow Squire",
+        "id": "cozy-mellow",
+        "name": "Cozy Mellow",
         "rarity": "legendary",
-        "baseChance": 2e-7
+        "baseChance": 4e-7
       },
       {
-        "id": "unholy-bell",
-        "name": "Unholy Bell",
+        "id": "hot-cocoa",
+        "name": "Hot Cocoa",
         "rarity": "secret",
-        "baseChance": 8e-10
+        "baseChance": 4e-10
       },
       {
-        "id": "balemoon-nevermare",
-        "name": "Balemoon Nevermare",
+        "id": "cozy-ornament",
+        "name": "Cozy Ornament",
         "rarity": "secret",
         "celestial": true,
         "baseChance": 4e-11
       },
       {
-        "id": "sinister-lord-20",
-        "name": "Sinister Lord 2.0",
-        "rarity": "infinity",
-        "baseChance": 6e-13
-      },
-      {
-        "id": "void-sinister-lord",
-        "name": "VOID SINISTER LORD",
-        "rarity": "secret",
-        "void": true,
-        "baseChance": 4e-13
-      }
-    ]
-  },
-  {
-    "id": "luminant-egg",
-    "name": "Luminant Egg",
-    "type": "special",
-    "event": "halloween",
-    "pets": [
-      {
-        "id": "luminant-doggy",
-        "name": "Luminant Doggy",
-        "rarity": "common",
-        "baseChance": 0.65
-      },
-      {
-        "id": "luminant-kitty",
-        "name": "Luminant Kitty",
-        "rarity": "rare",
-        "baseChance": 0.3
-      },
-      {
-        "id": "luminant-cube",
-        "name": "Luminant Cube",
-        "rarity": "epic",
-        "baseChance": 0.04
-      },
-      {
-        "id": "luminant-kitsune",
-        "name": "Luminant Kitsune",
-        "rarity": "legendary",
-        "baseChance": 1e-5
-      },
-      {
-        "id": "luminant-guardian",
-        "name": "Luminant Guardian",
-        "rarity": "legendary",
-        "baseChance": 1.5e-7
-      },
-      {
-        "id": "luminant-shard",
-        "name": "Luminant Shard",
-        "rarity": "secret",
-        "baseChance": 4e-10
-      },
-      {
-        "id": "effulgency",
-        "name": "Effulgency",
-        "rarity": "secret",
-        "celestial": true,
-        "baseChance": 1.25e-11
-      },
-      {
-        "id": "pentagram-shard",
-        "name": "Pentagram Shard",
+        "id": "festive-bell",
+        "name": "Festive Bell",
         "rarity": "secret",
         "celestial": true,
         "baseChance": 2e-11
       },
       {
-        "id": "vampire-skull",
-        "name": "Vampire Skull",
-        "rarity": "secret",
-        "celestial": true,
-        "baseChance": 2e-11
-      },
-      {
-        "id": "spectral-ghosdeeri",
-        "name": "Spectral Ghosdeeri",
-        "rarity": "secret",
-        "celestial": true,
-        "baseChance": 1.25e-11
-      },
-      {
-        "id": "raidiant-skull",
-        "name": "Raidiant Skull",
+        "id": "the-nutcracker",
+        "name": "The Nutcracker",
         "rarity": "infinity",
-        "baseChance": 1e-12
+        "baseChance": 8e-13
       },
       {
-        "id": "the-luminance",
-        "name": "The Luminance",
+        "id": "festivia",
+        "name": "Festivia",
         "rarity": "infinity",
-        "baseChance": 4e-13
+        "baseChance": 6.66666e-13
       },
       {
-        "id": "void-sinister-lord",
-        "name": "VOID SINISTER LORD",
+        "id": "void-monster",
+        "name": "VOID MONSTER",
         "rarity": "secret",
         "void": true,
-        "baseChance": 4e-13
+        "baseChance": 2.5e-13
       },
       {
-        "id": "god-of-the-eternal-void",
-        "name": "GOD OF THE ETERNAL VOID",
-        "rarity": "secret",
-        "void": true,
-        "baseChance": 2e-13
-      }
-    ]
-  },
-  {
-    "id": "super-halloween-egg",
-    "name": "Super Halloween Egg",
-    "type": "special",
-    "event": "halloween",
-    "hatchLuck": true,
-    "trueLuck": true,
-    "pets": [
-      {
-        "id": "witch-doggy",
-        "name": "Witch Doggy",
-        "rarity": "common",
-        "baseChance": 0.65
-      },
-      {
-        "id": "demon-spitty",
-        "name": "Demon Spitty",
-        "rarity": "rare",
-        "baseChance": 0.3
-      },
-      {
-        "id": "demon-spirit",
-        "name": "Demon Spirit",
-        "rarity": "epic",
-        "baseChance": 0.04
-      },
-      {
-        "id": "killer",
-        "name": "Killer",
-        "rarity": "legendary",
-        "baseChance": 1e-5
-      },
-      {
-        "id": "cauldron-spirit",
-        "name": "Cauldron Spirit",
-        "rarity": "legendary",
-        "baseChance": 1.5e-7
-      },
-      {
-        "id": "spirit-lantern",
-        "name": "Spirit Lantern",
-        "rarity": "secret",
-        "baseChance": 4e-10
-      },
-      {
-        "id": "bloodmoon",
-        "name": "Bloodmoon",
-        "rarity": "secret",
-        "baseChance": 2e-10
-      },
-      {
-        "id": "will-o-the-wisp",
-        "name": "Will-o'-the-Wisp",
-        "rarity": "secret",
-        "baseChance": 5e-11
-      },
-      {
-        "id": "dawnfire",
-        "name": "Dawnfire",
-        "rarity": "secret",
-        "celestial": true,
-        "baseChance": 4e-11
-      },
-      {
-        "id": "giant-demon-spitty",
-        "name": "Giant Demon Spitty",
-        "rarity": "secret",
-        "celestial": true,
-        "baseChance": 2e-11
-      },
-      {
-        "id": "moonlit-shard",
-        "name": "Moonlit Shard",
-        "rarity": "infinity",
-        "baseChance": 1e-12
-      },
-      {
-        "id": "nyx",
-        "name": "Nyx",
-        "rarity": "infinity",
-        "baseChance": 5e-13
-      },
-      {
-        "id": "cursed-craving",
-        "name": "Cursed Carving",
+        "id": "void-morning-star",
+        "name": "VOID MORNING STAR",
         "rarity": "infinity",
         "baseChance": 2.5e-13
       }
